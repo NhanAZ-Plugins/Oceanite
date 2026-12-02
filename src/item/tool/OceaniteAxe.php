@@ -6,11 +6,13 @@ use AxolotlBucketLabs\Customies\DiggerComponent;
 use AxolotlBucketLabs\Customies\DiggerDestroySpeed;
 use pocketmine\item\ItemIdentifier;
 use pocketmine\item\ToolTier;
+use pocketmine\utils\TextFormat;
 
 class OceaniteAxe extends \pocketmine\item\Axe{
 
 	public function __construct(ItemIdentifier $identifier, string $name){
 		parent::__construct($identifier, $name, ToolTier::NETHERITE());
+		$this->setLore([TextFormat::BLUE . "+10 Chop Efficiency"]);
 	}
 
 	public function getMaxDurability() : int{

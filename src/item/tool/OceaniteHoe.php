@@ -6,11 +6,13 @@ use AxolotlBucketLabs\Customies\DiggerComponent;
 use AxolotlBucketLabs\Customies\DiggerDestroySpeed;
 use pocketmine\item\ItemIdentifier;
 use pocketmine\item\ToolTier;
+use pocketmine\utils\TextFormat;
 
 class OceaniteHoe extends \pocketmine\item\Hoe{
 
 	public function __construct(ItemIdentifier $identifier, string $name){
 		parent::__construct($identifier, $name, ToolTier::NETHERITE());
+		$this->setLore([TextFormat::BLUE . "Farming"]);
 	}
 
 	public function getMaxDurability() : int{
