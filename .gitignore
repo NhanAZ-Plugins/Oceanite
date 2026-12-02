@@ -1,0 +1,4 @@
+/build/
+/vendor/
+/.phpstan/
+/.devtools-dependencies/

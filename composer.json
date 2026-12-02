@@ -1,0 +1,41 @@
+{
+	"name": "nhanaz-plugins/oceanite",
+	"description": "Oceanite custom equipment for Axolotl-PM",
+	"type": "project",
+	"license": "MIT",
+	"require": {
+		"php": "^8.4"
+	},
+	"require-dev": {
+		"axolotl-pm/pocketmine-mp": "5.51.3",
+		"axolotlbucketlabs/customies": "dev-main",
+		"phpstan/phpstan": "^2.3.7"
+	},
+	"repositories": [
+		{
+			"type": "vcs",
+			"url": "https://github.com/AxolotlBucketLabs/Customies"
+		}
+	],
+	"autoload": {
+		"psr-4": {
+			"DavyCraft648\\Oceanite\\": "src/"
+		}
+	},
+	"config": {
+		"allow-plugins": false,
+		"platform": {
+			"php": "8.4.0"
+		},
+		"platform-check": true,
+		"sort-packages": true
+	},
+	"scripts": {
+		"check:composer": "@composer validate --strict",
+		"analyse": "@php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress",
+		"check": [
+			"@check:composer",
+			"@analyse"
+		]
+	}
+}

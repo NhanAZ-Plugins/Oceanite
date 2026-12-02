@@ -2,24 +2,15 @@
 declare(strict_types=1);
 
 namespace DavyCraft648\Oceanite\item\tool;
-
-use customiesdevs\customies\item\component\HandEquippedComponent;
-use customiesdevs\customies\item\CreativeInventoryInfo;
-use customiesdevs\customies\item\ItemComponentsTrait;
+use AxolotlBucketLabs\Customies\DiggerComponent;
+use AxolotlBucketLabs\Customies\DiggerDestroySpeed;
 use pocketmine\item\ItemIdentifier;
 use pocketmine\item\ToolTier;
-use pocketmine\nbt\tag\CompoundTag;
-use pocketmine\nbt\tag\ListTag;
 
-class OceaniteAxe extends \pocketmine\item\Axe implements \customiesdevs\customies\item\ItemComponents{
-	use ItemComponentsTrait {
-		getComponents as _getComponents;
-	}
+class OceaniteAxe extends \pocketmine\item\Axe{
 
 	public function __construct(ItemIdentifier $identifier, string $name){
 		parent::__construct($identifier, $name, ToolTier::DIAMOND());
-		$this->initComponent("oceanite_axe", new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_EQUIPMENT, CreativeInventoryInfo::GROUP_AXE));
-		$this->addComponent(new HandEquippedComponent(true));
 	}
 
 	public function getMaxDurability() : int{
@@ -30,11 +21,8 @@ class OceaniteAxe extends \pocketmine\item\Axe implements \customiesdevs\customi
 		return 12;
 	}
 
-	public function getComponents() : CompoundTag{
-		$itemData = $this->_getComponents();
-		$digger = CompoundTag::create()
-			->setByte("use_efficiency", 1);
-		$destroy_speeds = new ListTag();
+	public function getDiggerComponent() : DiggerComponent{
+		$destroySpeeds = [];
 		foreach(
 			[
 				"minecraft:mangrove_fence_gate",
@@ -132,13 +120,8 @@ class OceaniteAxe extends \pocketmine\item\Axe implements \customiesdevs\customi
 				"minecraft:scaffolding",
 				"minecraft:noteblock"
 			] as $block){
-			$destroy_speeds->push(CompoundTag::create()
-				->setString("block", $block)
-				->setInt("speed", 12)
-			);
+			$destroySpeeds[] = DiggerDestroySpeed::forBlock($block, 12);
 		}
-		return $itemData->setTag("components", $itemData->getCompoundTag("components")
-			->setTag("minecraft:digger", $digger->setTag("destroy_speeds", $destroy_speeds))
-		);
+		return new DiggerComponent($destroySpeeds);
 	}
 }

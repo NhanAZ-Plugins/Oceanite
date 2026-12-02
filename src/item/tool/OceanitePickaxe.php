@@ -2,24 +2,15 @@
 declare(strict_types=1);
 
 namespace DavyCraft648\Oceanite\item\tool;
-
-use customiesdevs\customies\item\component\HandEquippedComponent;
-use customiesdevs\customies\item\CreativeInventoryInfo;
-use customiesdevs\customies\item\ItemComponentsTrait;
+use AxolotlBucketLabs\Customies\DiggerComponent;
+use AxolotlBucketLabs\Customies\DiggerDestroySpeed;
 use pocketmine\item\ItemIdentifier;
 use pocketmine\item\ToolTier;
-use pocketmine\nbt\tag\CompoundTag;
-use pocketmine\nbt\tag\ListTag;
 
-class OceanitePickaxe extends \pocketmine\item\Pickaxe implements \customiesdevs\customies\item\ItemComponents{
-	use ItemComponentsTrait {
-		getComponents as _getComponents;
-	}
+class OceanitePickaxe extends \pocketmine\item\Pickaxe{
 
 	public function __construct(ItemIdentifier $identifier, string $name){
 		parent::__construct($identifier, $name, ToolTier::DIAMOND());
-		$this->initComponent("oceanite_pickaxe", new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_EQUIPMENT, CreativeInventoryInfo::GROUP_PICKAXE));
-		$this->addComponent(new HandEquippedComponent(true));
 	}
 
 	public function getMaxDurability() : int{
@@ -30,11 +21,8 @@ class OceanitePickaxe extends \pocketmine\item\Pickaxe implements \customiesdevs
 		return 12;
 	}
 
-	public function getComponents() : CompoundTag{
-		$itemData = $this->_getComponents();
-		$digger = CompoundTag::create()
-			->setByte("use_efficiency", 1);
-		$destroy_speeds = new ListTag();
+	public function getDiggerComponent() : DiggerComponent{
+		$destroySpeeds = [];
 		foreach(
 			[
 				"minecraft:stone_slab",
@@ -279,19 +267,9 @@ class OceanitePickaxe extends \pocketmine\item\Pickaxe implements \customiesdevs
 				"minecraft:lapis_ore",
 				"minecraft:coal_ore"
 			] as $block){
-			$destroy_speeds->push(CompoundTag::create()
-				->setString("block", $block)
-				->setInt("speed", 12)
-			);
+			$destroySpeeds[] = DiggerDestroySpeed::forBlock($block, 12);
 		}
-		$destroy_speeds->push(CompoundTag::create()
-			->setTag("block", CompoundTag::create()
-				->setString("tags", "(query.any_tag('stone', 'metal', 'cobblestone', 'bricks', 'iron_pick_diggable'))")
-			)
-			->setInt("speed", 12)
-		);
-		return $itemData->setTag("components", $itemData->getCompoundTag("components")
-			->setTag("minecraft:digger", $digger->setTag("destroy_speeds", $destroy_speeds))
-		);
+		$destroySpeeds[] = DiggerDestroySpeed::matchingQuery("(query.any_tag('stone', 'metal', 'cobblestone', 'bricks', 'iron_pick_diggable'))", 12);
+		return new DiggerComponent($destroySpeeds);
 	}
 }
