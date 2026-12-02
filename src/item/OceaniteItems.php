@@ -46,7 +46,7 @@ final class OceaniteItems{
 				->icon("oceanite_boots")
 				->maxDurability($item->getMaxDurability())
 				->wearable(WearableSlot::ARMOR_FEET, $item->getDefensePoints()),
-			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "minecraft:itemGroup.name.boots")
+			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.boots")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::CHESTPLATE,
@@ -55,7 +55,7 @@ final class OceaniteItems{
 				->icon("oceanite_chestplate")
 				->maxDurability($item->getMaxDurability())
 				->wearable(WearableSlot::ARMOR_CHEST, $item->getDefensePoints()),
-			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "minecraft:itemGroup.name.chestplate")
+			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.chestplate")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::HELMET,
@@ -64,7 +64,7 @@ final class OceaniteItems{
 				->icon("oceanite_helmet")
 				->maxDurability($item->getMaxDurability())
 				->wearable(WearableSlot::ARMOR_HEAD, $item->getDefensePoints()),
-			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "minecraft:itemGroup.name.helmet")
+			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.helmet")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::LEGGINGS,
@@ -73,7 +73,7 @@ final class OceaniteItems{
 				->icon("oceanite_leggings")
 				->maxDurability($item->getMaxDurability())
 				->wearable(WearableSlot::ARMOR_LEGS, $item->getDefensePoints()),
-			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "minecraft:itemGroup.name.leggings")
+			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.leggings")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::AXE,
@@ -84,7 +84,7 @@ final class OceaniteItems{
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
 				->digger($item->getDiggerComponent()),
-			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "minecraft:itemGroup.name.axe")
+			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.axe")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::HOE,
@@ -95,7 +95,7 @@ final class OceaniteItems{
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
 				->digger($item->getDiggerComponent()),
-			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "minecraft:itemGroup.name.hoe")
+			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.hoe")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::PICKAXE,
@@ -106,7 +106,7 @@ final class OceaniteItems{
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
 				->digger($item->getDiggerComponent()),
-			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "minecraft:itemGroup.name.pickaxe")
+			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.pickaxe")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::SHOVEL,
@@ -117,7 +117,7 @@ final class OceaniteItems{
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
 				->digger($item->getDiggerComponent()),
-			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "minecraft:itemGroup.name.shovel")
+			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.shovel")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::SWORD,
@@ -128,7 +128,7 @@ final class OceaniteItems{
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
 				->digger($item->getDiggerComponent()),
-			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "minecraft:itemGroup.name.sword")
+			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.sword")
 		));
 	}
 }
