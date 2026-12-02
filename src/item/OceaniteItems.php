@@ -18,7 +18,9 @@ use DavyCraft648\Oceanite\item\tool\OceanitePickaxe;
 use DavyCraft648\Oceanite\item\tool\OceaniteShovel;
 use DavyCraft648\Oceanite\item\tool\OceaniteSword;
 use pocketmine\nbt\NBT;
+use pocketmine\nbt\tag\ByteTag;
 use pocketmine\nbt\tag\CompoundTag;
+use pocketmine\nbt\tag\FloatTag;
 use pocketmine\nbt\tag\ListTag;
 use pocketmine\nbt\tag\StringTag;
 use pocketmine\inventory\CreativeCategory;
@@ -87,7 +89,7 @@ final class OceaniteItems{
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()), "axe", "minecraft:is_axe"),
+				->digger($item->getDiggerComponent()), "axe", "minecraft:is_axe", $item->getEnchantability(), $item->getMiningEfficiency(true)),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.axe")
 		));
 		$items->register(new ItemDefinition(
@@ -98,7 +100,7 @@ final class OceaniteItems{
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()), "hoe", "minecraft:is_hoe"),
+				->digger($item->getDiggerComponent()), "hoe", "minecraft:is_hoe", $item->getEnchantability()),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.hoe")
 		));
 		$items->register(new ItemDefinition(
@@ -109,7 +111,7 @@ final class OceaniteItems{
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()), "pickaxe", "minecraft:is_pickaxe"),
+				->digger($item->getDiggerComponent()), "pickaxe", "minecraft:is_pickaxe", $item->getEnchantability(), $item->getMiningEfficiency(true)),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.pickaxe")
 		));
 		$items->register(new ItemDefinition(
@@ -120,7 +122,7 @@ final class OceaniteItems{
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()), "shovel", "minecraft:is_shovel"),
+				->digger($item->getDiggerComponent()), "shovel", "minecraft:is_shovel", $item->getEnchantability(), $item->getMiningEfficiency(true)),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.shovel")
 		));
 		$items->register(new ItemDefinition(
@@ -131,20 +133,31 @@ final class OceaniteItems{
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()), "sword", "minecraft:is_sword"),
+				->digger($item->getDiggerComponent()), "sword", "minecraft:is_sword", $item->getEnchantability()),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.sword")
 		));
 	}
 
-	private static function withToolMetadata(ItemComponents $components, string $enchantableSlot, string $toolTag) : ItemComponents{
-		return $components
+	private static function withToolMetadata(ItemComponents $components, string $enchantableSlot, string $toolTag, int $enchantability, ?float $miningSpeed = null) : ItemComponents{
+		$tags = new ListTag([
+			new StringTag("minecraft:is_tool"),
+			new StringTag($toolTag)
+		], NBT::TAG_String);
+
+		$components = $components
+			->itemProperty("enchantable_slot", new StringTag($enchantableSlot))
+			->itemProperty("enchantable_value", new ByteTag($enchantability))
+			->itemProperty("item_tags", $tags)
 			->component("minecraft:enchantable", CompoundTag::create()
 				->setString("slot", $enchantableSlot)
-				->setByte("value", 16))
+				->setByte("value", $enchantability))
 			->component("minecraft:tags", CompoundTag::create()
-				->setTag("tags", new ListTag([
-					new StringTag("minecraft:is_tool"),
-					new StringTag($toolTag)
-				], NBT::TAG_String)));
+				->setTag("tags", $tags));
+
+		if($miningSpeed !== null){
+			$components = $components->itemProperty("mining_speed", new FloatTag($miningSpeed));
+		}
+
+		return $components;
 	}
 }
