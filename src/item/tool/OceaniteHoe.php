@@ -10,15 +10,23 @@ use pocketmine\item\ToolTier;
 class OceaniteHoe extends \pocketmine\item\Hoe{
 
 	public function __construct(ItemIdentifier $identifier, string $name){
-		parent::__construct($identifier, $name, ToolTier::DIAMOND());
+		parent::__construct($identifier, $name, ToolTier::NETHERITE());
 	}
 
 	public function getMaxDurability() : int{
-		return 2031;
+		return 2033;
 	}
 
 	protected function getBaseMiningEfficiency() : float{
-		return 12;
+		return 10;
+	}
+
+	public function getAttackPoints() : int{
+		return 7;
+	}
+
+	public function getEnchantability() : int{
+		return $this->tier->getEnchantability() + 1;
 	}
 
 	public function getDiggerComponent() : DiggerComponent{
@@ -42,7 +50,7 @@ class OceaniteHoe extends \pocketmine\item\Hoe{
 				"minecraft:sculk_sensor",
 				"minecraft:dried_kelp_block"
 			] as $block){
-			$destroySpeeds[] = DiggerDestroySpeed::forBlock($block, 12);
+			$destroySpeeds[] = DiggerDestroySpeed::forBlock($block, 10);
 		}
 		return new DiggerComponent($destroySpeeds);
 	}

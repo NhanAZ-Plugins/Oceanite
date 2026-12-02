@@ -10,15 +10,23 @@ use pocketmine\item\ToolTier;
 class OceaniteSword extends \pocketmine\item\Sword{
 
 	public function __construct(ItemIdentifier $identifier, string $name){
-		parent::__construct($identifier, $name, ToolTier::DIAMOND());
+		parent::__construct($identifier, $name, ToolTier::NETHERITE());
 	}
 
 	public function getMaxDurability() : int{
-		return 2031;
+		return 2033;
 	}
 
 	protected function getBaseMiningEfficiency() : float{
-		return 12;
+		return 11;
+	}
+
+	public function getAttackPoints() : int{
+		return $this->tier->getBaseAttackPoints() + 1;
+	}
+
+	public function getEnchantability() : int{
+		return $this->tier->getEnchantability() + 1;
 	}
 
 	public function getDiggerComponent() : DiggerComponent{

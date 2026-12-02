@@ -17,6 +17,10 @@ use DavyCraft648\Oceanite\item\tool\OceaniteHoe;
 use DavyCraft648\Oceanite\item\tool\OceanitePickaxe;
 use DavyCraft648\Oceanite\item\tool\OceaniteShovel;
 use DavyCraft648\Oceanite\item\tool\OceaniteSword;
+use pocketmine\nbt\NBT;
+use pocketmine\nbt\tag\CompoundTag;
+use pocketmine\nbt\tag\ListTag;
+use pocketmine\nbt\tag\StringTag;
 use pocketmine\inventory\CreativeCategory;
 use pocketmine\item\ItemIdentifier;
 
@@ -78,57 +82,69 @@ final class OceaniteItems{
 		$items->register(new ItemDefinition(
 			identifier: self::AXE,
 			factory: static fn(int $typeId) : OceaniteAxe => new OceaniteAxe(new ItemIdentifier($typeId), "Oceanite Axe"),
-			components: static fn(OceaniteAxe $item) : ItemComponents => ItemComponents::create()
+			components: static fn(OceaniteAxe $item) : ItemComponents => self::withToolMetadata(ItemComponents::create()
 				->icon("oceanite_axe")
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()),
+				->digger($item->getDiggerComponent()), "axe", "minecraft:is_axe"),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.axe")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::HOE,
 			factory: static fn(int $typeId) : OceaniteHoe => new OceaniteHoe(new ItemIdentifier($typeId), "Oceanite Hoe"),
-			components: static fn(OceaniteHoe $item) : ItemComponents => ItemComponents::create()
+			components: static fn(OceaniteHoe $item) : ItemComponents => self::withToolMetadata(ItemComponents::create()
 				->icon("oceanite_hoe")
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()),
+				->digger($item->getDiggerComponent()), "hoe", "minecraft:is_hoe"),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.hoe")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::PICKAXE,
 			factory: static fn(int $typeId) : OceanitePickaxe => new OceanitePickaxe(new ItemIdentifier($typeId), "Oceanite Pickaxe"),
-			components: static fn(OceanitePickaxe $item) : ItemComponents => ItemComponents::create()
+			components: static fn(OceanitePickaxe $item) : ItemComponents => self::withToolMetadata(ItemComponents::create()
 				->icon("oceanite_pickaxe")
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()),
+				->digger($item->getDiggerComponent()), "pickaxe", "minecraft:is_pickaxe"),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.pickaxe")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::SHOVEL,
 			factory: static fn(int $typeId) : OceaniteShovel => new OceaniteShovel(new ItemIdentifier($typeId), "Oceanite Shovel"),
-			components: static fn(OceaniteShovel $item) : ItemComponents => ItemComponents::create()
+			components: static fn(OceaniteShovel $item) : ItemComponents => self::withToolMetadata(ItemComponents::create()
 				->icon("oceanite_shovel")
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()),
+				->digger($item->getDiggerComponent()), "shovel", "minecraft:is_shovel"),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.shovel")
 		));
 		$items->register(new ItemDefinition(
 			identifier: self::SWORD,
 			factory: static fn(int $typeId) : OceaniteSword => new OceaniteSword(new ItemIdentifier($typeId), "Oceanite Sword"),
-			components: static fn(OceaniteSword $item) : ItemComponents => ItemComponents::create()
+			components: static fn(OceaniteSword $item) : ItemComponents => self::withToolMetadata(ItemComponents::create()
 				->icon("oceanite_sword")
 				->handEquipped()
 				->maxDurability($item->getMaxDurability())
 				->attackDamage($item->getAttackPoints())
-				->digger($item->getDiggerComponent()),
+				->digger($item->getDiggerComponent()), "sword", "minecraft:is_sword"),
 			creativeInfo: new CreativeInventoryInfo(CreativeCategory::EQUIPMENT, "itemGroup.name.sword")
 		));
+	}
+
+	private static function withToolMetadata(ItemComponents $components, string $enchantableSlot, string $toolTag) : ItemComponents{
+		return $components
+			->component("minecraft:enchantable", CompoundTag::create()
+				->setString("slot", $enchantableSlot)
+				->setByte("value", 16))
+			->component("minecraft:tags", CompoundTag::create()
+				->setTag("tags", new ListTag([
+					new StringTag("minecraft:is_tool"),
+					new StringTag($toolTag)
+				], NBT::TAG_String)));
 	}
 }
