@@ -9,10 +9,15 @@ use pocketmine\entity\Living;
 use pocketmine\inventory\ArmorInventory;
 use pocketmine\item\ArmorTypeInfo;
 use pocketmine\item\ItemIdentifier;
+use pocketmine\utils\TextFormat;
 
 class OceaniteChestplate extends \pocketmine\item\Armor implements OceaniteArmor{
 	public function __construct(ItemIdentifier $identifier, string $name = "Unknown"){
-		parent::__construct($identifier, $name, new ArmorTypeInfo(10, 595, ArmorInventory::SLOT_CHEST, 3, true));
+		parent::__construct($identifier, $name, new ArmorTypeInfo(9, 595, ArmorInventory::SLOT_CHEST, OceaniteArmor::TOUGHNESS_POINTS, true));
+		$this->setLore([
+			TextFormat::BLUE . "+" . OceaniteArmor::TOUGHNESS_POINTS . " Toughness",
+			TextFormat::BLUE . "+" . OceaniteArmor::KNOCKBACK_RESISTANCE_POINTS . " Knockback Resistance"
+		]);
 	}
 
 	public function onTickWorn(Living $entity) : bool{

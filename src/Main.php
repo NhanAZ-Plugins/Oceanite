@@ -5,6 +5,7 @@ namespace DavyCraft648\Oceanite;
 
 use AxolotlBucketLabs\Customies\Customies;
 use AxolotlBucketLabs\ResourcePackManager\ResourcePackManager;
+use DavyCraft648\Oceanite\item\armor\OceaniteArmorBehavior;
 use DavyCraft648\Oceanite\item\OceaniteItems;
 use pocketmine\crafting\ExactRecipeIngredient;
 use pocketmine\crafting\ShapedRecipe;
@@ -32,6 +33,7 @@ final class Main extends PluginBase{
 
 		$items = $customies->getItems();
 		OceaniteItems::register($items);
+		$this->getServer()->getPluginManager()->registerEvents(new OceaniteArmorBehavior(), $this);
 		if($this->getConfig()->get("register-recipes", true) !== true){
 			return;
 		}

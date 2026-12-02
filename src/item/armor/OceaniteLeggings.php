@@ -8,10 +8,15 @@ use pocketmine\entity\Living;
 use pocketmine\inventory\ArmorInventory;
 use pocketmine\item\ArmorTypeInfo;
 use pocketmine\item\ItemIdentifier;
+use pocketmine\utils\TextFormat;
 
 class OceaniteLeggings extends \pocketmine\item\Armor implements OceaniteArmor{
 	public function __construct(ItemIdentifier $identifier, string $name = "Unknown"){
-		parent::__construct($identifier, $name, new ArmorTypeInfo(8, 558, ArmorInventory::SLOT_LEGS, 3, true));
+		parent::__construct($identifier, $name, new ArmorTypeInfo(7, 558, ArmorInventory::SLOT_LEGS, OceaniteArmor::TOUGHNESS_POINTS, true));
+		$this->setLore([
+			TextFormat::BLUE . "+" . OceaniteArmor::TOUGHNESS_POINTS . " Toughness",
+			TextFormat::BLUE . "+" . OceaniteArmor::KNOCKBACK_RESISTANCE_POINTS . " Knockback Resistance"
+		]);
 	}
 
 	public function onTickWorn(Living $entity) : bool{
