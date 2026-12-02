@@ -7,13 +7,14 @@ The original plugin was created by [DavyCraft648](https://github.com/DavyCraft64
 ## Requirements
 
 - Axolotl-PM 5.51.3.
-- PHP 8.4 or later.
+- PHP 8.4 or later with the `zip` extension.
 - AxolotlBucketLabs Customies loaded during startup.
+- ResourcePackManager 2.1.0, bundled into the Oceanite PHAR.
 - DevTools 4.1.3 to build a PHAR.
 
 ## Install
 
-Copy the `Oceanite` folder into the server's `plugins/` directory and install Customies as a plugin or PHAR. Oceanite adds its resource pack to the server stack and requires players to accept it.
+Build Oceanite as a PHAR with DevTools and copy it into the server's `plugins/` directory. Install Customies as a plugin or PHAR. ResourcePackManager compiles the pack under `resources/Oceanite/`, registers it in the server pack stack, and requires players to accept it.
 
 ## Items and recipes
 
@@ -25,4 +26,12 @@ Set `register-recipes` to `false` in `config.yml` to disable the recipes.
 
 ## Build
 
-From the server console, run `/devtools build plugin Oceanite`. The GitHub Actions build uses the same DevTools release and produces a checked PHAR artifact.
+Check out the pinned ResourcePackManager source before installing Composer dependencies:
+
+```sh
+git clone https://github.com/AxolotlBucketLabs/ResourcePackManager virions/ResourcePackManager
+git -C virions/ResourcePackManager checkout b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0
+composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins
+```
+
+From the server console, run `/devtools build plugin Oceanite`. The GitHub Actions build checks out the same ResourcePackManager revision and produces a PHAR with the virion bundled inside.

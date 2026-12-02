@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "Oceanite RP V.1.1",
+    "name": "Oceanite",
+    "uuid": "54e54d9d-b200-4c61-a592-41c499d123c3",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 17, 0]
+  },
+  "modules": [
+    {
+      "description": "Oceanite RP V.1.1",
+      "type": "resources",
+      "uuid": "99ad1c31-26f3-483d-9b3a-f9a26a7f42a4",
+      "version": [1, 0, 0]
+    }
+  ]
+}

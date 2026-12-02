@@ -2,3 +2,4 @@
 /vendor/
 /.phpstan/
 /.devtools-dependencies/
+/virions/

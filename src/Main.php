@@ -4,34 +4,30 @@ declare(strict_types=1);
 namespace DavyCraft648\Oceanite;
 
 use AxolotlBucketLabs\Customies\Customies;
+use AxolotlBucketLabs\ResourcePackManager\ResourcePackManager;
 use DavyCraft648\Oceanite\item\OceaniteItems;
 use pocketmine\crafting\ExactRecipeIngredient;
 use pocketmine\crafting\ShapedRecipe;
 use pocketmine\crafting\ShapelessRecipe;
 use pocketmine\crafting\ShapelessRecipeType;
 use pocketmine\item\VanillaItems;
+use pocketmine\plugin\DisablePluginException;
 use pocketmine\plugin\PluginBase;
 use pocketmine\plugin\PluginException;
-use pocketmine\resourcepacks\ZippedResourcePack;
-use Symfony\Component\Filesystem\Path;
 
 final class Main extends PluginBase{
 	protected function onLoad() : void{
 		$this->saveDefaultConfig();
-		$this->saveResource("Oceanite V1.1.mcpack");
-
-		$resourcePackManager = $this->getServer()->getResourcePackManager();
-		$resourcePackManager->setResourceStack([
-			...$resourcePackManager->getResourceStack(),
-			new ZippedResourcePack(Path::join($this->getDataFolder(), "Oceanite V1.1.mcpack"))
-		]);
-		$resourcePackManager->setResourcePacksRequired(true);
 	}
 
 	protected function onEnable() : void{
 		$customies = $this->getServer()->getPluginManager()->getPlugin("Customies");
 		if(!$customies instanceof Customies){
 			throw new PluginException("Oceanite requires the Customies plugin");
+		}
+
+		if(!ResourcePackManager::compileAndRegister($this)){
+			throw new DisablePluginException();
 		}
 
 		$items = $customies->getItems();
@@ -75,5 +71,9 @@ final class Main extends PluginBase{
 				ShapelessRecipeType::CRAFTING()
 			));
 		}
+	}
+
+	protected function onDisable() : void{
+		ResourcePackManager::unregister($this);
 	}
 }

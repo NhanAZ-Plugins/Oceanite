@@ -1,0 +1,56 @@
+{
+  "resource_pack_name": "bridgeRP",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "oceanite_ingot": {
+      "textures": [
+        "textures/items/oceanite_ingot"
+      ]
+    },
+    "oceanite_boots": {
+      "textures": [
+        "textures/items/oceanite_boots"
+      ]
+    },
+    "oceanite_leggings": {
+      "textures": [
+        "textures/items/oceanite_leggings"
+      ]
+    },
+    "oceanite_chestplate": {
+      "textures": [
+        "textures/items/oceanite_chestplate"
+      ]
+    },
+    "oceanite_helmet": {
+      "textures": [
+        "textures/items/oceanite_helmet"
+      ]
+    },
+    "oceanite_sword": {
+      "textures": [
+        "textures/items/oceanite_sword"
+      ]
+    },
+    "oceanite_axe": {
+      "textures": [
+        "textures/items/oceanite_axe"
+      ]
+    },
+    "oceanite_pickaxe": {
+      "textures": [
+        "textures/items/oceanite_pickaxe"
+      ]
+    },
+    "oceanite_shovel": {
+      "textures": [
+        "textures/items/oceanite_shovel"
+      ]
+    },
+    "oceanite_hoe": {
+      "textures": [
+        "textures/items/oceanite_hoe"
+      ]
+    }
+  }
+}

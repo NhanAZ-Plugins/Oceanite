@@ -4,6 +4,7 @@
 	"type": "project",
 	"license": "MIT",
 	"require": {
+		"ext-zip": "*",
 		"php": "^8.4"
 	},
 	"require-dev": {
@@ -20,6 +21,11 @@
 	"autoload": {
 		"psr-4": {
 			"DavyCraft648\\Oceanite\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"AxolotlBucketLabs\\ResourcePackManager\\": "virions/ResourcePackManager/src/AxolotlBucketLabs/ResourcePackManager/"
 		}
 	},
 	"config": {

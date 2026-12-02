@@ -25,6 +25,14 @@ jobs:
           path: .devtools-dependencies/axolotl-pm
           persist-credentials: false
 
+      - name: Check out ResourcePackManager virion
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AxolotlBucketLabs/ResourcePackManager
+          ref: b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0
+          path: virions/ResourcePackManager
+          persist-credentials: false
+
       - name: Set up PHP 8.4 for Axolotl-PM
         uses: axolotl-pm/setup-php-action@b8c3f9add4f2ad4a5e2624a1112aba899ee8db0e # 1.0.0
         with:
@@ -40,6 +48,7 @@ jobs:
         uses: AxolotlBucketLabs/DevTools@ced366aefd00f3023100319bb69bc1d650a91ccc # v4.1.3
         with:
           project: .
+          virions: virions
           output: build
           phpstan: max
           phpstan-server: .devtools-dependencies/axolotl-pm
