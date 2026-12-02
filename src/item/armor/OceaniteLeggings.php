@@ -11,7 +11,7 @@ use pocketmine\item\ItemIdentifier;
 
 class OceaniteLeggings extends \pocketmine\item\Armor implements OceaniteArmor{
 	public function __construct(ItemIdentifier $identifier, string $name = "Unknown"){
-		parent::__construct($identifier, $name, new ArmorTypeInfo(7, 555, ArmorInventory::SLOT_LEGS, 3, true));
+		parent::__construct($identifier, $name, new ArmorTypeInfo(7, 557, ArmorInventory::SLOT_LEGS, 3, true));
 	}
 
 	public function onTickWorn(Living $entity) : bool{

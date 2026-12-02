@@ -12,7 +12,7 @@ use pocketmine\item\ItemIdentifier;
 
 class OceaniteBoots extends \pocketmine\item\Armor implements OceaniteArmor{
 	public function __construct(ItemIdentifier $identifier, string $name = "Unknown"){
-		parent::__construct($identifier, $name, new ArmorTypeInfo(4, 481, ArmorInventory::SLOT_FEET, 3, true));
+		parent::__construct($identifier, $name, new ArmorTypeInfo(4, 483, ArmorInventory::SLOT_FEET, 3, true));
 	}
 
 	public function onTickWorn(Living $entity) : bool{
