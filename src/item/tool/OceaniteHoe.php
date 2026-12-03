@@ -12,7 +12,7 @@ class OceaniteHoe extends \pocketmine\item\Hoe{
 
 	public function __construct(ItemIdentifier $identifier, string $name){
 		parent::__construct($identifier, $name, ToolTier::NETHERITE());
-		$this->setLore([TextFormat::BLUE . "Farming"]);
+		$this->setLore([TextFormat::RESET . TextFormat::BLUE . "Farming" . TextFormat::RESET]);
 	}
 
 	public function getMaxDurability() : int{

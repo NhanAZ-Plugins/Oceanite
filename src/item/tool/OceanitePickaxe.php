@@ -12,7 +12,7 @@ class OceanitePickaxe extends \pocketmine\item\Pickaxe{
 
 	public function __construct(ItemIdentifier $identifier, string $name){
 		parent::__construct($identifier, $name, ToolTier::NETHERITE());
-		$this->setLore([TextFormat::BLUE . "+10 Mining Efficiency"]);
+		$this->setLore([TextFormat::RESET . TextFormat::BLUE . "+10 Mining Efficiency" . TextFormat::RESET]);
 	}
 
 	public function getMaxDurability() : int{
