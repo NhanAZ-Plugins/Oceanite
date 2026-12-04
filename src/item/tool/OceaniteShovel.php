@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 namespace DavyCraft648\Oceanite\item\tool;
-use AxolotlBucketLabs\Customies\DiggerComponent;
-use AxolotlBucketLabs\Customies\DiggerDestroySpeed;
+use AxolotlBucketLabs\Customies\Item\DiggerComponent;
+use AxolotlBucketLabs\Customies\Item\DiggerDestroySpeed;
 use pocketmine\item\ItemIdentifier;
 use pocketmine\item\ToolTier;
 use pocketmine\utils\TextFormat;
@@ -47,7 +47,13 @@ class OceaniteShovel extends \pocketmine\item\Shovel{
 			] as $block){
 			$destroySpeeds[] = DiggerDestroySpeed::forBlock($block, 10);
 		}
-		$destroySpeeds[] = DiggerDestroySpeed::matchingQuery("q.any_tag('dirt', 'sand', 'gravel', 'grass', 'snow', 'dirt')", 10);
+		$destroySpeeds[] = DiggerDestroySpeed::matchingTags([
+			"dirt",
+			"sand",
+			"gravel",
+			"grass",
+			"snow"
+		], 10);
 		return new DiggerComponent($destroySpeeds);
 	}
 }

@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 namespace DavyCraft648\Oceanite\item\tool;
-use AxolotlBucketLabs\Customies\DiggerComponent;
-use AxolotlBucketLabs\Customies\DiggerDestroySpeed;
+use AxolotlBucketLabs\Customies\Item\DiggerComponent;
+use AxolotlBucketLabs\Customies\Item\DiggerDestroySpeed;
 use pocketmine\item\ItemIdentifier;
 use pocketmine\item\ToolTier;
 use pocketmine\utils\TextFormat;

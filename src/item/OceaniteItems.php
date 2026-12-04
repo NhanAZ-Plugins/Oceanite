@@ -3,11 +3,11 @@ declare(strict_types=1);
 
 namespace DavyCraft648\Oceanite\item;
 
-use AxolotlBucketLabs\Customies\CreativeInventoryInfo;
-use AxolotlBucketLabs\Customies\ItemComponents;
-use AxolotlBucketLabs\Customies\ItemDefinition;
-use AxolotlBucketLabs\Customies\WearableSlot;
-use AxolotlBucketLabs\Customies\registry\ItemRegistry;
+use AxolotlBucketLabs\Customies\Item\CreativeInventoryInfo;
+use AxolotlBucketLabs\Customies\Item\ItemComponents;
+use AxolotlBucketLabs\Customies\Item\ItemDefinition;
+use AxolotlBucketLabs\Customies\Item\WearableSlot;
+use AxolotlBucketLabs\Customies\Registry\ItemRegistry;
 use DavyCraft648\Oceanite\item\armor\OceaniteBoots;
 use DavyCraft648\Oceanite\item\armor\OceaniteChestplate;
 use DavyCraft648\Oceanite\item\armor\OceaniteHelmet;
@@ -17,12 +17,6 @@ use DavyCraft648\Oceanite\item\tool\OceaniteHoe;
 use DavyCraft648\Oceanite\item\tool\OceanitePickaxe;
 use DavyCraft648\Oceanite\item\tool\OceaniteShovel;
 use DavyCraft648\Oceanite\item\tool\OceaniteSword;
-use pocketmine\nbt\NBT;
-use pocketmine\nbt\tag\ByteTag;
-use pocketmine\nbt\tag\CompoundTag;
-use pocketmine\nbt\tag\FloatTag;
-use pocketmine\nbt\tag\ListTag;
-use pocketmine\nbt\tag\StringTag;
 use pocketmine\inventory\CreativeCategory;
 use pocketmine\item\ItemIdentifier;
 
@@ -139,23 +133,12 @@ final class OceaniteItems{
 	}
 
 	private static function withToolMetadata(ItemComponents $components, string $enchantableSlot, string $toolTag, int $enchantability, ?float $miningSpeed = null) : ItemComponents{
-		$tags = new ListTag([
-			new StringTag("minecraft:is_tool"),
-			new StringTag($toolTag)
-		], NBT::TAG_String);
-
 		$components = $components
-			->itemProperty("enchantable_slot", new StringTag($enchantableSlot))
-			->itemProperty("enchantable_value", new ByteTag($enchantability))
-			->itemProperty("item_tags", $tags)
-			->component("minecraft:enchantable", CompoundTag::create()
-				->setString("slot", $enchantableSlot)
-				->setByte("value", $enchantability))
-			->component("minecraft:tags", CompoundTag::create()
-				->setTag("tags", $tags));
+			->enchantable($enchantableSlot, $enchantability)
+			->itemTags(["minecraft:is_tool", $toolTag]);
 
 		if($miningSpeed !== null){
-			$components = $components->itemProperty("mining_speed", new FloatTag($miningSpeed));
+			$components = $components->miningSpeed($miningSpeed);
 		}
 
 		return $components;

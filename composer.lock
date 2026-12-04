@@ -386,12 +386,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/AxolotlBucketLabs/Customies.git",
-                "reference": "b0514c75a5ff52704bf1a0b29ac61c30fd65e203"
+                "reference": "ea3253e3bc47d662b92d0ce580636778a3a318c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AxolotlBucketLabs/Customies/zipball/b0514c75a5ff52704bf1a0b29ac61c30fd65e203",
-                "reference": "b0514c75a5ff52704bf1a0b29ac61c30fd65e203",
+                "url": "https://api.github.com/repos/AxolotlBucketLabs/Customies/zipball/ea3253e3bc47d662b92d0ce580636778a3a318c9",
+                "reference": "ea3253e3bc47d662b92d0ce580636778a3a318c9",
                 "shasum": ""
             },
             "require": {
@@ -403,6 +403,7 @@
                 "ext-yaml": "*",
                 "ext-zip": "*",
                 "ext-zlib": "*",
+                "friendsofphp/php-cs-fixer": "3.95.0",
                 "phpstan/phpstan": "^2.3.7",
                 "phpunit/phpunit": "^11.5"
             },
@@ -425,6 +426,12 @@
                 "check:composer": [
                     "@composer validate --strict"
                 ],
+                "style:check": [
+                    "@php vendor/bin/php-cs-fixer check --config=.php-cs-fixer.dist.php --diff --using-cache=no"
+                ],
+                "style:fix": [
+                    "@php vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php"
+                ],
                 "lint:markdown": [
                     "@php tools/lint-markdown.php"
                 ],
@@ -433,6 +440,7 @@
                 ],
                 "lint": [
                     "@php tools/lint.php",
+                    "@style:check",
                     "@lint:markdown",
                     "@lint:examples"
                 ],
@@ -474,7 +482,7 @@
                 "source": "https://github.com/AxolotlBucketLabs/Customies/tree/main",
                 "issues": "https://github.com/AxolotlBucketLabs/Customies/issues"
             },
-            "time": "2026-12-02T14:24:48+00:00"
+            "time": "2026-12-04T22:35:58+00:00"
         },
         {
             "name": "brick/math",
